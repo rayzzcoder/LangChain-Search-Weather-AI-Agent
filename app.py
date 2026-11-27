@@ -14,9 +14,9 @@ from langchain.agents import create_react_agent, AgentExecutor
 os.environ["SSL_CERT_FILE"] = certifi.where()
 load_dotenv()
 
-groq_api_key = os.getenv("groq_api_key")
-tavily_api_key = os.getenv("tavily_api_key")
-weatherstack_api_key = os.getenv("weatherstack_api_key")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
+WEATHERSTACK_API_KEY = os.getenv("WEATHERSTACK_API_KEY")
 
 search_tool = TavilySearchResults(max_results=2)
 
@@ -28,7 +28,7 @@ def get_weather_data(city: str) -> str: # this is custom tool that we created
 
     url = (
         f"https://api.weatherstack.com/current?"
-        f"access_key={weatherstack_api_key}&query={city}"
+        f"access_key={WEATHERSTACK_API_KEY}&query={city}"
     )
 
     response = requests.get(url)
@@ -52,7 +52,7 @@ def get_weather_data(city: str) -> str: # this is custom tool that we created
 llm = ChatGroq(
     model="qwen/qwen3.8-27b", # i shifted to this model as the openai/gpt-oss-120b and openai/gpt-oss-20b have native tool calls so we have to shift to chatprompttemplate and create_tool_calling_agent so this sends the tool schema in the api call.
     temperature=0,
-    api_key = groq_api_key
+    api_key = GROQ_API_KEY
 )
 
 # response = llm.invoke("What year is it?")
